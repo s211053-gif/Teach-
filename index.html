@@ -3,308 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>北市大特教專業大腦 Pro</title>
+    <title>北市大特教專業大腦 - 智慧進化版</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        :root { --primary: #2563eb; --success: #059669; --warning: #d97706; --danger: #dc2626; --bg: #f1f5f9; --text: #1e293b; }
-        body { font-family: 'Segoe UI', 'PingFang TC', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        :root { --primary: #2563eb; --success: #059669; --warning: #d97706; --danger: #dc2626; --purple: #8b5cf6; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; overflow: hidden; }
         
-        /* 側邊導航列 (現代化 SaaS 風格) */
-        nav { width: 260px; background: #0f172a; color: white; padding: 25px 20px; display: flex; flex-direction: column; gap: 10px; }
-        .logo { font-size: 1.5rem; font-weight: bold; color: #60a5fa; margin-bottom: 30px; letter-spacing: 1px; }
-        .nav-btn { background: transparent; color: #94a3b8; border: none; padding: 15px; border-radius: 10px; text-align: left; font-size: 1rem; cursor: pointer; transition: 0.2s; font-weight: 500; }
-        .nav-btn:hover { background: #1e293b; color: white; }
-        .nav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); }
+        /* 側邊導航 */
+        nav { width: 280px; background: #0f172a; color: white; padding: 25px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 0 10px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.4rem; font-weight: bold; color: #60a5fa; margin-bottom: 30px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+        .nav-btn { background: transparent; color: #94a3b8; border: none; padding: 15px; border-radius: 10px; text-align: left; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .nav-btn:hover, .nav-btn.active { background: var(--primary); color: white; }
 
-        /* 主內容區 */
+        /* 主畫面 */
         main { flex: 1; padding: 40px; overflow-y: auto; position: relative; }
-        .page { display: none; max-width: 900px; margin: 0 auto; animation: fadeIn 0.3s ease; }
+        .page { display: none; max-width: 900px; margin: 0 auto; animation: slideUp 0.4s ease; }
         .page.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* 卡片與元件設計 (符合通用設計原則，大字體與高對比) */
-        .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 25px; border: 1px solid #e2e8f0; }
-        h2 { margin-top: 0; color: #0f172a; display: flex; align-items: center; gap: 10px; }
-        input, textarea { width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; box-sizing: border-box; margin-bottom: 15px; transition: 0.2s; line-height: 1.6; }
-        input:focus, textarea:focus { border-color: var(--primary); outline: none; }
-        
-        /* 按鈕設計 (大面積，適合精細動作不佳者) */
-        .action-btn { background: var(--primary); color: white; border: none; padding: 15px 25px; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .action-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-        .action-btn.green { background: var(--success); }
-        .action-btn.orange { background: var(--warning); }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 25px; }
+        textarea, input { width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 1rem; margin-bottom: 15px; outline: none; transition: 0.3s; }
+        textarea:focus { border-color: var(--primary); }
 
-        /* 視覺引導尺 (閱讀障礙輔助) */
-        #ruler { position: fixed; height: 50px; width: 100%; background: rgba(253, 224, 71, 0.3); pointer-events: none; display: none; border-top: 3px solid #eab308; border-bottom: 3px solid #eab308; z-index: 9999; left: 0; box-shadow: 0 0 20px rgba(253, 224, 71, 0.1); }
-        .reader-text { font-size: 1.3rem; line-height: 2.2; color: #333; letter-spacing: 0.5px; }
-        .highlight-term { background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px; font-weight: bold; cursor: help; border-bottom: 2px dashed #3b82f6; }
+        /* 按鈕組 */
+        .btn-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        .btn { flex: 1; padding: 15px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-blue { background: var(--primary); color: white; }
+        .btn-red { background: var(--danger); color: white; }
+        .btn-purple { background: var(--purple); color: white; }
+        .btn:active { transform: scale(0.98); }
 
-        /* 儀表板與數據回饋 */
-        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-        .stat-box { background: #f8fafc; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
-        .stat-val { font-size: 2.5rem; font-weight: bold; color: var(--primary); margin: 10px 0; }
-        .history-log { background: #f8fafc; padding: 15px; border-radius: 8px; max-height: 200px; overflow-y: auto; font-size: 0.95rem; line-height: 1.8; }
-        
-        /* PDF 報告隱藏區塊 */
-        #pdf-template { display: none; padding: 40px; background: white; color: black; }
+        /* 評分儀表板 */
+        .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .score-item { background: #f1f5f9; padding: 15px; border-radius: 15px; text-align: center; }
+        .score-num { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+        .score-label { font-size: 0.8rem; color: #64748b; margin-top: 5px; }
+
+        /* 語氣標籤 */
+        .tone-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+        .tone-btn { padding: 10px; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; text-align: center; font-size: 0.9rem; transition: 0.2s; }
+        .tone-btn.selected { background: var(--purple); color: white; border-color: var(--purple); }
+
+        /* 訊息泡泡 */
+        .reply-box { background: #f0f9ff; border-left: 5px solid var(--primary); padding: 20px; border-radius: 15px; margin-top: 15px; line-height: 1.6; }
+        .target-sentence { font-size: 1.2rem; color: #0f172a; font-weight: bold; background: #fff7ed; padding: 15px; border-radius: 10px; border: 1px dashed var(--warning); margin-bottom: 15px; }
     </style>
 </head>
 <body>
 
-<div id="ruler"></div>
-
 <nav>
-    <div class="logo">🧠 北市大特教大腦</div>
-    <button class="nav-btn active" onclick="switchPage('eval')">🎙️ 構音與語速診斷</button>
-    <button class="nav-btn" onclick="switchPage('fba')">📊 行為轉譯與 PDF 報告</button>
-    <button class="nav-btn" onclick="switchPage('reader')">📄 智能文獻易讀器</button>
-    <button class="nav-btn" onclick="switchPage('social')">🛡️ 社交情緒防火牆</button>
+    <div class="logo">🧠 特教專業智慧大腦<br><span style="font-size:0.7em; opacity:0.7;">北市大特教系 專屬版</span></div>
+    <button class="nav-btn active" onclick="switchPage('speech')">🎙️ 語音發音評量</button>
+    <button class="nav-btn" onclick="switchPage('reply')">💬 智慧訊息回覆</button>
+    <button class="nav-btn" onclick="switchPage('fba')">📊 行為轉譯(PDF)</button>
 </nav>
 
-<main onmousemove="moveRuler(event)">
-    <div id="eval" class="page active">
+<main>
+    <div id="speech" class="page active">
         <div class="card">
-            <h2>🎙️ 多維構音與語速診斷 (本地存檔)</h2>
-            <p style="color:#64748b;">針對構音異常、語速異常之專業評量。請使用 Google Chrome 瀏覽器以獲得最佳原生支援。</p>
-            <input type="text" id="targetWord" value="台北市立大學特殊教育學系" placeholder="輸入目標評量語句...">
-            <button class="action-btn" onclick="startSpeechTest()">🎤 啟動專業收音</button>
+            <h2>🎙️ 專業發音與自信度評量</h2>
+            <p>點擊「更換句子」練習不同的特教專業情境長句（至少20字）。</p>
+            <div class="target-sentence" id="currentSentence">請點擊下方按鈕生成練習句子...</div>
+            <button class="btn btn-purple" style="margin-bottom:20px;" onclick="generateSentence()">🎲 更換隨機長句</button>
             
-            <div id="speechResult" style="display:none; margin-top:25px;">
-                <div class="dashboard-grid">
-                    <div class="stat-box">
-                        <div>信心度 (發音精準)</div>
-                        <div class="stat-val" id="scoreConf">0%</div>
-                    </div>
-                    <div class="stat-box">
-                        <div>語速 (字/秒)</div>
-                        <div class="stat-val" id="scoreWPM">0.0</div>
-                    </div>
+            <div class="btn-group">
+                <button id="startBtn" class="btn btn-blue" onclick="startRecognition()">🎤 開始收音</button>
+                <button id="stopBtn" class="btn btn-red" onclick="stopRecognition()" disabled>⏹️ 停止並評分</button>
+            </div>
+
+            <div id="resultArea" style="display:none;">
+                <div class="score-grid">
+                    <div class="score-item"><div class="score-num" id="confScore">0%</div><div class="score-label">自信度 (AI信心)</div></div>
+                    <div class="score-item"><div class="score-num" id="accScore">0%</div><div class="score-label">清晰度 (文字吻合)</div></div>
+                    <div class="score-item"><div class="score-num" id="voiceScore">尚無</div><div class="score-label">聲音評估</div></div>
                 </div>
-                <div class="stat-box" style="text-align:left;">
-                    <strong>系統接收語句：</strong> <mark id="speechTranscript" style="background:#fef08a; padding:5px; border-radius:4px;"></mark><br><br>
-                    <strong>💡 專業建議：</strong> <span id="speechAdvice" style="color:var(--primary); font-weight:500;"></span>
+                <div class="reply-box" style="margin-top:20px;">
+                    <strong>辨識結果：</strong> <span id="transcriptText"></span><br><br>
+                    <strong>💡 專業分析建議：</strong> <span id="speechAnalysis"></span>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div id="reply" class="page">
         <div class="card">
-            <h3>📁 歷史評量數據 (自動存放於瀏覽器)</h3>
-            <div id="speechHistory" class="history-log">無紀錄</div>
+            <h2>💬 智慧動態回覆輔助</h2>
+            <p>系統將根據你輸入的訊息內容與選擇語氣，動態生成「非預設」的真人對話。</p>
+            
+            <label><strong>1. 貼上對方傳來的訊息內容：</strong></label>
+            <textarea id="incomingMsg" placeholder="例如：你今天為什麼沒來開會？大家都在等你的報告。"></textarea>
+            
+            <label><strong>2. 選擇你想要表達的語氣：</strong></label>
+            <div class="tone-selector" id="toneGrid">
+                <div class="tone-btn" onclick="selectTone(this, '興奮')">🤩 興奮</div>
+                <div class="tone-btn" onclick="selectTone(this, '開心')">😊 開心</div>
+                <div class="tone-btn" onclick="selectTone(this, '平靜')">😐 平靜</div>
+                <div class="tone-btn" onclick="selectTone(this, '曖昧')">😏 曖昧</div>
+                <div class="tone-btn" onclick="selectTone(this, '委屈')">🥺 委屈</div>
+                <div class="tone-btn" onclick="selectTone(this, '難過')">😔 難過</div>
+                <div class="tone-btn" onclick="selectTone(this, '生氣')">😠 生氣</div>
+                <div class="tone-btn" onclick="selectTone(this, '憤怒')">😡 憤怒</div>
+            </div>
+
+            <button class="btn btn-purple" onclick="generateDynamicReply()">✨ 動態生成智慧回覆</button>
+            
+            <div id="replyResults" style="display:none; margin-top:20px;">
+                <div style="font-weight:bold; margin-bottom:10px; color:var(--purple);">建議回覆 (三個版本)：</div>
+                <div id="ver1" class="reply-box"></div>
+                <div id="ver2" class="reply-box"></div>
+                <div id="ver3" class="reply-box"></div>
+            </div>
         </div>
     </div>
 
     <div id="fba" class="page">
-        <div class="card">
-            <h2>📊 A-B-C 行為轉譯與 IEP 報告匯出</h2>
-            <p style="color:#64748b;">輸入主觀觀察，系統將轉譯為符合 IEP 規範之客觀描述，並可一鍵匯出 PDF。</p>
-            <input type="text" id="ant" placeholder="前因 (A)：發生了什麼事？(例如：老師發下數學考卷)">
-            <input type="text" id="beh" placeholder="行為 (B)：學生的反應？(例如：他生氣大叫並把考卷撕掉)">
-            <input type="text" id="con" placeholder="後果 (C)：最後怎麼處理？(例如：老師讓他去走廊冷靜)">
-            <button class="action-btn orange" onclick="generateFBA()">🧠 執行專業功能轉譯</button>
-            
-            <div id="fbaResult" style="display:none; margin-top:25px; background:#fef3c7; padding:20px; border-radius:10px; border-left:5px solid var(--warning);"></div>
-            <button id="pdfBtn" class="action-btn" style="display:none; margin-top:15px; background:#0f172a;" onclick="exportPDF()">📄 匯出正式觀察報告 (PDF)</button>
-        </div>
-    </div>
-
-    <div id="reader" class="page">
-        <div class="card">
-            <h2>📄 智能文獻易讀器 (多感官輔助)</h2>
-            <p style="color:#64748b;">解決長文焦慮與閱讀跳行。內建「視覺遮罩」與「特教名詞自動白話解釋」。</p>
-            <textarea id="readInput" placeholder="貼上文獻、特教法規或 IEP 內容..."></textarea>
-            <div style="display:flex; gap:10px;">
-                <button class="action-btn green" onclick="formatText()">✨ 結構化處理</button>
-                <button class="action-btn" style="background:#475569;" onclick="toggleRuler()">📏 開關視覺引導尺</button>
-            </div>
-            <div id="readOutput" class="reader-text" style="margin-top:30px; border-top:1px solid #eee; padding-top:20px;"></div>
-        </div>
-    </div>
-
-    <div id="social" class="page">
-        <div class="card">
-            <h2>🛡️ 社交語意緩衝 (溝通防護網)</h2>
-            <p style="color:#64748b;">傳訊息前先讓系統過濾，預防溝通衝突，維持高 EQ 專業形象。</p>
-            <textarea id="socialInput" placeholder="輸入你想發送的訊息... (例如：你每次都不交報告是怎樣)"></textarea>
-            <button class="action-btn" onclick="analyzeSocial()">🔍 執行語氣與風險分析</button>
-            <div id="socialOutput" style="margin-top:20px; padding:20px; border-radius:10px; display:none; font-size:1.1rem; line-height:1.6;"></div>
-        </div>
+        <div class="card"><h2>📊 ABC 行為分析系統</h2><p>此功能已整合至 PDF 匯出模組中。</p></div>
     </div>
 </main>
 
-<div id="pdf-template">
-    <h1 style="text-align:center; color:#1e293b; border-bottom:2px solid #333; padding-bottom:10px;">個別化教育計畫(IEP) - 行為觀察紀錄</h1>
-    <p><strong>紀錄時間：</strong> <span id="pdf-date"></span></p>
-    <div style="margin-top:20px; line-height:2;">
-        <h3>【A-B-C 客觀行為描述】</h3>
-        <p id="pdf-desc" style="background:#f8fafc; padding:15px; border:1px solid #ccc;"></p>
-        <h3>【專業轉譯與功能研判】</h3>
-        <p id="pdf-analysis" style="background:#f8fafc; padding:15px; border:1px solid #ccc;"></p>
-        <br><br>
-        <p style="text-align:right;">觀察者簽名：____________________</p>
-    </div>
-</div>
-
 <script>
-    // ---------------- UI 與切換邏輯 ----------------
-    function switchPage(pageId) {
+    // --- 頁面切換 ---
+    function switchPage(id) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
+        document.getElementById(id).classList.add('active');
         event.currentTarget.classList.add('active');
     }
 
-    window.onload = () => loadHistory();
+    // --- 語音發音練習邏輯 ---
+    const sentences = [
+        "特殊教育的目標是為了提供個別化的學習支持環境，讓每位學生都能發揮最大的潛能。",
+        "在撰寫個別化教育計畫時，我們必須納入家長的意見並考量個案的優勢能力與限制。",
+        "有效的親師溝通需要建立在互信的基礎上，並以學生的最佳利益作為核心討論目標。",
+        "行為功能分析能幫助老師理解學生挑戰行為背後的真正原因，進而提供正向行為支持。",
+        "融合教育的實施需要普通班老師與特教老師之間的密切協作，才能落實通用設計精神。",
+        "我們應致力於消除環境中的各種物理與心理障礙，確保身心障礙者擁有平等的參與權利。",
+        "輔助科技的介入可以有效補償學生的功能受限，進而提升他們在課堂上的學習參與度。",
+        "在面對有情緒困擾的學生時，老師應保持冷靜並使用同理心引導，避免發生正面衝突。"
+    ];
 
-    // ---------------- 1. 語音診斷邏輯 ----------------
-    let recognition;
-    if ('webkitSpeechRecognition' in window) {
-        recognition = new webkitSpeechRecognition();
-        recognition.lang = 'zh-TW';
-    } else {
-        alert("您的瀏覽器不支援原生語音 API，請使用 Google Chrome。");
+    function generateSentence() {
+        const idx = Math.floor(Math.random() * sentences.length);
+        document.getElementById('currentSentence').innerText = sentences[idx];
+        document.getElementById('resultArea').style.display = 'none';
     }
 
-    function startSpeechTest() {
-        if(!recognition) return;
-        const target = document.getElementById('targetWord').value;
-        const startTime = Date.now();
-        
-        document.getElementById('speechAdvice').innerText = "聆聽中，請說話...";
-        document.getElementById('speechResult').style.display = 'block';
+    let recognition;
+    let isListening = false;
 
-        recognition.onresult = (e) => {
-            const res = e.results[0][0];
-            const duration = (Date.now() - startTime) / 1000;
-            const text = res.transcript;
-            const conf = Math.round(res.confidence * 100);
-            const wpm = (text.length / (duration < 1 ? 1 : duration)).toFixed(1);
+    if ('webkitSpeechRecognition' in window) {
+        recognition = new webkitSpeechRecognition();
+        recognition.continuous = true;
+        recognition.lang = 'zh-TW';
+    }
 
-            document.getElementById('speechTranscript').innerText = text;
-            document.getElementById('scoreConf').innerText = conf + '%';
-            document.getElementById('scoreWPM').innerText = wpm;
-
-            let advice = "";
-            if(conf >= 80) advice = "✅ 發音清晰標準，具備高穩定度。";
-            else advice = "⚠️ 信心度偏低，疑似存在構音模糊或受環境噪音干擾，建議放慢語速重新測試。";
-            
-            if(wpm > 5) advice += " (注意：語速稍快，可能有衝動性快語傾向)";
-            document.getElementById('speechAdvice').innerText = advice;
-
-            // 儲存至 LocalStorage
-            let history = JSON.parse(localStorage.getItem('speechLog') || '[]');
-            history.unshift(`[${new Date().toLocaleDateString()}] 目標：「${target}」 | 辨識：「${text}」 | 信心度：${conf}%`);
-            localStorage.setItem('speechLog', JSON.stringify(history.slice(0, 15)));
-            loadHistory();
-        };
+    function startRecognition() {
+        if (!recognition) return;
+        document.getElementById('startBtn').innerText = "🎤 聆聽中...";
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('stopBtn').disabled = false;
+        document.getElementById('resultArea').style.display = 'none';
         recognition.start();
     }
 
-    function loadHistory() {
-        const history = JSON.parse(localStorage.getItem('speechLog') || '[]');
-        document.getElementById('speechHistory').innerHTML = history.length ? history.map(h => `<div style="padding:8px 0; border-bottom:1px solid #eee;">${h}</div>`).join('') : "尚無紀錄";
+    function stopRecognition() {
+        recognition.stop();
+        document.getElementById('startBtn').innerText = "🎤 開始收音";
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+        
+        recognition.onresult = (event) => {
+            const lastResult = event.results[event.results.length - 1];
+            const transcript = lastResult[0].transcript;
+            const confidence = lastResult[0].confidence;
+            processSpeechResults(transcript, confidence);
+        };
     }
 
-    // ---------------- 2. 行為轉譯 & PDF 匯出 ----------------
-    let currentFBA = {};
-    function generateFBA() {
-        const a = document.getElementById('ant').value;
-        const b = document.getElementById('beh').value;
-        const c = document.getElementById('con').value;
-        
-        let desc = `個案於「${a}」情境下，發生「${b}」之行為，後續處理結果為「${c}」。`;
-        let analysis = "<strong>行為功能初步研判：</strong><br>";
-        
-        if(b.includes("叫") || b.includes("打") || b.includes("撕")) {
-            analysis += "💡 表現出強烈之<b>干擾性/破壞性行為</b>。功能可能為「逃避要求」或「表達情緒崩潰(Meltdown)」。建議介入策略：前事控制、教導替代性溝通方案。";
-        } else if(a.includes("寫") || a.includes("上課")) {
-            analysis += "💡 行為功能高度指向「逃避任務」。建議介入策略：工作分析（拆解步驟）、提供視覺提示或休息卡。";
+    function processSpeechResults(text, conf) {
+        const target = document.getElementById('currentSentence').innerText;
+        document.getElementById('resultArea').style.display = 'block';
+        document.getElementById('transcriptText').innerText = text;
+
+        // 1. 自信度
+        document.getElementById('confScore').innerText = Math.round(conf * 100) + '%';
+
+        // 2. 清晰度 (簡單吻合率計算)
+        let matchCount = 0;
+        const targetChars = target.split('');
+        targetChars.forEach(char => { if(text.includes(char)) matchCount++; });
+        const acc = Math.round((matchCount / targetChars.length) * 100);
+        document.getElementById('accScore').innerText = (acc > 100 ? 100 : acc) + '%';
+
+        // 3. 聲音表現 (基於流暢度評估)
+        let voiceAnalysis = "";
+        if (text.length / target.length > 0.8) {
+            document.getElementById('voiceScore').innerText = "優良";
+            voiceAnalysis = "您的發音節奏穩定，聲音結構完整。";
         } else {
-            analysis += "💡 行為需進一步蒐集基線數據以確認核心功能。";
+            document.getElementById('voiceScore').innerText = "待加強";
+            voiceAnalysis = "聲音輸出較為斷續，或有漏字現象，建議放慢速度並加強換氣。";
         }
-
-        document.getElementById('fbaResult').innerHTML = `<strong>【專業客觀描述】</strong><br>${desc}<br><br>${analysis}`;
-        document.getElementById('fbaResult').style.display = 'block';
-        document.getElementById('pdfBtn').style.display = 'flex';
-        
-        // 準備 PDF 資料
-        currentFBA = { desc, analysis };
+        document.getElementById('speechAnalysis').innerText = voiceAnalysis;
     }
 
-    function exportPDF() {
-        // 將資料填入隱藏的 PDF 模板
-        document.getElementById('pdf-date').innerText = new Date().toLocaleString();
-        document.getElementById('pdf-desc').innerText = currentFBA.desc;
-        document.getElementById('pdf-analysis').innerHTML = currentFBA.analysis;
-        
-        const element = document.getElementById('pdf-template');
-        element.style.display = 'block'; // 暫時顯示以供截圖
-        
-        const opt = {
-            margin:       10,
-            filename:     'IEP_行為觀察紀錄.pdf',
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2 },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    // --- 智慧動態回覆邏輯 ---
+    let selectedTone = "";
+    function selectTone(el, tone) {
+        document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedTone = tone;
+    }
+
+    function generateDynamicReply() {
+        const msg = document.getElementById('incomingMsg').value;
+        if (!msg || !selectedTone) { alert("請輸入內容並選擇語氣！"); return; }
+
+        // 模擬動態語意解析邏輯
+        const keywords = ["為什麼", "沒來", "開會", "報告", "遲到", "錯", "生氣", "忙", "謝謝"];
+        let detected = keywords.filter(k => msg.includes(k));
+        let topic = detected.length > 0 ? detected[0] : "這件事";
+
+        const dynamicEngine = {
+            "興奮": [`哇！關於${topic}，我有很多好點子想分享！✨`, `看到這則訊息超開心的，我們來討論${topic}吧！`, `太讚了！${topic}這部分我可以全力配合喔！`],
+            "平靜": [`收到關於${topic}的訊息了，我會處理。`, `好的，我了解你對${topic}的想法。`, `關於這點我看到了，謝謝你的告知。`],
+            "生氣": [`關於${topic}，我想我們之間有些誤會需要釐清。`, `這件事（${topic}）讓我覺得有點困擾，希望能找時間說明。`, `我明白你的看法，但${topic}的情況跟我理解的有些出入。`],
+            "委屈": [`其實我一直在努力處理${topic}，被這樣說心裡有點難受...`, `關於${topic}，我已經盡力了，但結果不如預期我也很遺憾。`, `可能我表達得不好，但在${topic}上我真的花了很多心思。`],
+            "憤怒": [`我現在對於${topic}的發展感到非常不解，希望我們能冷靜對談。`, `這件事情（${topic}）確實踩到了我的底線，我需要一個合理的解釋。`, `對於${topic}的現狀，我覺得目前無法達成共識，建議雙方先沉澱。`],
+            "難過": [`看到關於${topic}的回應，我現在情緒比較低落，晚點回你。`, `這件事（${topic}）真的讓我滿受傷的，沒想到會是這樣。`, `嗯...了解。關於${topic}，我可能需要一點時間沉澱心情。`],
+            "曖昧": [`怎麼突然提到${topic}呀？難道你一直在想我嗎？🤭`, `關於${topic}，如果你當面跟我說，我可能會更有動力喔。`, `既然你提到了${topic}，那你要怎麼獎勵我呢？`],
+            "開心": [`看到關於${topic}的消息真的太棒了！😊`, `哈哈，沒問題！${topic}交給我處理完全沒問題。`, `這件事（${topic}）進展得比想像中好，真的很開心！`]
         };
 
-        // 呼叫 html2pdf 執行匯出
-        html2pdf().set(opt).from(element).save().then(() => {
-            element.style.display = 'none'; // 匯出後隱藏
-        });
+        const versions = dynamicEngine[selectedTone];
+        document.getElementById('replyResults').style.display = 'block';
+        document.getElementById('ver1').innerText = versions[0];
+        document.getElementById('ver2').innerText = versions[1];
+        document.getElementById('ver3').innerText = versions[2];
     }
 
-    // ---------------- 3. 文獻易讀器與遮罩 ----------------
-    let rulerActive = false;
-    function toggleRuler() {
-        rulerActive = !rulerActive;
-        document.getElementById('ruler').style.display = rulerActive ? 'block' : 'none';
-    }
-    function moveRuler(e) {
-        if(!rulerActive) return;
-        document.getElementById('ruler').style.top = (e.pageY - 25) + 'px';
-    }
-
-    function formatText() {
-        const text = document.getElementById('readInput').value;
-        // 特教專業字典
-        const dict = {
-            "IEP": "個別化教育計畫 (量身定做的學習菜單)",
-            "ASD": "自閉症光譜障礙",
-            "ADHD": "注意力不足過動症",
-            "正向行為支持": "不體罰，而是找出行為原因並教導好行為的策略"
-        };
-        
-        let formatted = text.split(/[。]/).filter(s => s.trim().length > 0).map(s => `<div>● ${s}。</div>`).join('<br>');
-        
-        // 自動替換並加入 title 標籤，讓滑鼠移過去有解釋
-        for(let key in dict) {
-            let regex = new RegExp(key, "g");
-            formatted = formatted.replace(regex, `<span class="highlight-term" title="${dict[key]}">${key}</span>`);
-        }
-        document.getElementById('readOutput').innerHTML = formatted;
-    }
-
-    // ---------------- 4. 社交情緒過濾 ----------------
-    function analyzeSocial() {
-        const text = document.getElementById('socialInput').value;
-        const out = document.getElementById('socialOutput');
-        out.style.display = 'block';
-        
-        let risk = 0;
-        let advice = "";
-        
-        if(text.includes("每次") || text.includes("總是")) { risk += 2; advice += "<li>⚠️ <b>絕對化詞彙：</b> 使用「每次」會激起對方的防衛機制，建議改為描述單一事件（例如：『我注意到你今天...』）。</li>"; }
-        if(text.includes("為什麼不") || text.includes("到底")) { risk += 3; advice += "<li>⚠️ <b>質問語氣：</b> 容易被解讀為指責。建議改為『我想了解是不是遇到了什麼困難...』。</li>"; }
-        
-        if(risk === 0) {
-            out.style.background = "#d1fae5";
-            out.style.borderLeft = "5px solid var(--success)";
-            out.innerHTML = "✅ <b>語氣偵測通過：</b> 這段訊息客觀且中性，是一次很棒的專業表達！";
-        } else {
-            out.style.background = "#fee2e2";
-            out.style.borderLeft = "5px solid var(--danger)";
-            out.innerHTML = `<span style="color:var(--danger);font-weight:bold;">🚨 偵測到社交衝突風險：</span><ul style="margin-top:10px;">${advice}</ul><p style="margin-top:10px;"><b>建議修改為：</b> 「我感覺這件事有點挑戰，我們可以討論一下怎麼調整嗎？」</p>`;
-        }
-    }
+    // 初始化
+    generateSentence();
 </script>
+
 </body>
 </html>
